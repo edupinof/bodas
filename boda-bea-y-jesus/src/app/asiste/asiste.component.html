@@ -1,0 +1,189 @@
+<div class="custom-container">
+  <div class="row justify-content-center mb-5">
+    <div class="col-10 col-md-6" *ngIf="!hideForm">
+      <h1 class="titleSize miama text-center mt-4">¿Te lo vas a perder?</h1>
+      <p style="padding-top: 0.5rem; padding-left: 0.5rem; padding-right: 0.5rem;">La ceremonia tendrá lugar en la iglesia de Nuestra Señora de Guadalupe en Teguise a las 13:00h  (<a href="https://goo.gl/maps/QTrwv6i1tCPfuNnAA" target="_blank">Mapa</a>)</p>
+      <p style=" padding-left: 0.5rem; padding-right: 0.5rem;">El convite tendrá lugar en la finca El Jardín de Teguise sobre las 14:30h (<a href="https://goo.gl/maps/htus2WH9rfswBavk6" target="_blank">Mapa</a>)</p>
+      <p style="padding: 0.5rem;">Por favor, rellena el formulario a continuación para ayudarnos con la organización. Si tienes algo más que
+        comentarnos puedes ponerlo en el apartado "Otros".</p>
+      <form class="formbg" [formGroup]="asisteForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-row">
+          <div class="form-group col">
+
+            <label for="email">Email*</label>
+            <input type="email" class="form-control" id="email" placeholder="Email" formControlName="email">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="name">Nombre*</label>
+            <input type="text" class="form-control" id="name" placeholder="Nombre" formControlName="name">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="apellido">Apellidos*</label>
+            <input type="text" class="form-control" id="apellido" placeholder="Apellidos" formControlName="apellido">
+          </div>
+        </div>
+
+        <!-- alergias -->
+        <div class="form-group">
+          <label>Indica si tienes alguna alergia o intolerancia </label>
+          <input type="text" class="form-control" id="allergy" placeholder="Alergia o intolerancia" formControlName="allergy">
+
+          <!-- <div class="row">
+            <div class="col-6">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1">
+                <label class="form-check-label" for="inlineCheckbox1">Gluten</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="inlineCheckbox2" value="option2">
+                <label class="form-check-label" for="inlineCheckbox2">Lactosa</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="inlineCheckbox3" value="option3">
+                <label class="form-check-label" for="inlineCheckbox3">Huevo/huevina</label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="inlineCheckbox4" value="option4">
+                <label class="form-check-label" for="inlineCheckbox4">Marisco</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="inlineCheckbox5" value="option5">
+                <label class="form-check-label" for="inlineCheckbox5">Pescado</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="inlineCheckbox6" value="option6">
+                <label class="form-check-label" for="inlineCheckbox6">Vegetariano/vegano</label>
+              </div>
+            </div>
+          </div> -->
+        </div>
+
+        <!-- bus -->
+
+
+        <fieldset class="row m-0 mb-3">
+          <legend class="col-form-label  pt-0">Selecciona si vas a utilizar el servicio de autobuses. Ten en cuenta que habrá
+            parada en diferentes lugares de Costa Teguise tanto a la ida como a la vuelta.</legend>
+          <div class="">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="bus" id="gridRadios1" value="21h"  formControlName="bus" checked>
+              <label class="form-check-label" for="gridRadios1">
+                Sí, con vuelta sobre las 21:00h
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="bus" id="gridRadios2" value="01h"  formControlName="bus">
+              <label class="form-check-label" for="gridRadios2">
+                Sí, con vuelta sobre las 01:00h
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="bus" id="gridRadios3"  formControlName="bus" value="no">
+              <label class="form-check-label" for="gridRadios3">
+                No, utilizaré mi propio medio de transporte
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+
+        <!-- acompañantes -->
+
+        <div formArrayName="acompanantes">
+          <!-- <label>Acompañantes</label><br> -->
+
+          <div *ngFor="let acompanante of acompanantes.controls; let i=index">
+            <span>Acompañante {{i+1}}</span>
+            <div class="form-row my-2" [formGroupName]="i">
+              <div class="form-group col-md-6">
+                <label for="name">Nombre</label>
+                <input type="text" class="form-control" id="name" placeholder="Nombre" formControlName="name">
+              </div>
+              <div class="form-group col-md-6">
+                <label for="apellido">Apellidos</label>
+                <input type="text" class="form-control" id="apellido" placeholder="Apellidos"
+                  formControlName="apellido">
+              </div>
+              <label>Indica si tienes alguna alergia o intolerancia </label>
+              <input type="text" class="form-control" id="allergy" placeholder="Alergia o intolerancia" formControlName="allergy">
+              <legend class="col-form-label  pt-0">Bus</legend>
+              <div class="">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="bus" id="gridRadios1" value="21h"  formControlName="bus" checked>
+                  <label class="form-check-label" for="gridRadios1">
+                    Sí, con vuelta sobre las 21:00h
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="bus" id="gridRadios2" value="01h"  formControlName="bus">
+                  <label class="form-check-label" for="gridRadios2">
+                    Sí, con vuelta sobre las 01:00h
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="bus" id="gridRadios3"  formControlName="bus" value="no">
+                  <label class="form-check-label" for="gridRadios3">
+                    No, utilizaré mi propio medio de transporte
+                  </label>
+                </div>
+              </div>
+
+            </div>
+    
+          </div>
+
+          <button type="button" class="btn mb-3" (click)="addAcompanante()">+ Añadir acompañante</button>
+
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col">
+
+            <label for="others">Otros <br>Puedes añadir aquí alguna canción que quieras escuchar durante el baile</label>
+            <input type="text" class="form-control" id="others" placeholder="Otros" formControlName="others">
+          </div>
+        </div>
+        <!-- <div *ngFor="let alias of aliases.controls; let i=index">
+      <label for="alias-{{ i }}">Alias:</label>
+      <input id="alias-{{ i }}" type="text" [formControlName]="i">
+    </div> -->
+
+
+        <!-- <div class="form-group">
+      <label for="inputAddress2">Address 2</label>
+      <input type="text" class="form-control" id="inputAddress2" placeholder="Apartment, studio, or floor">
+    </div> -->
+        <!-- <div class="form-row">
+      <div class="form-group col-md-6">
+        <label for="inputCity">City</label>
+        <input type="text" class="form-control" id="inputCity">
+      </div>
+      <div class="form-group col-md-4">
+        <label for="inputState">State</label>
+        <select id="inputState" class="form-control">
+          <option selected>Choose...</option>
+          <option>...</option>
+        </select>
+      </div>
+      <div class="form-group col-md-2">
+        <label for="inputZip">Zip</label>
+        <input type="text" class="form-control" id="inputZip">
+      </div>
+    </div> -->
+        <!-- {{asisteForm.value |json}} -->
+
+        <button type="submit" [disabled]="asisteForm.invalid" class="btn btn-primary mb-5">Enviar</button>
+      </form>
+    </div>
+
+    <div class="col-10 col-md-6" *ngIf="hideForm">
+      <h1 class="titleSize miama text-center mt-4">¡Gracias por confirmar tu asistencia!</h1>
+
+    </div>
+  </div>
+</div>

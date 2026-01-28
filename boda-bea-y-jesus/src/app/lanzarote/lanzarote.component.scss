@@ -1,0 +1,80 @@
+// .custom-container {
+//     overflow: hidden;
+//     height: 90%;
+//     position: relative;
+//     padding-top:8%;
+// }
+
+.btn-link{
+    color: #572C26;
+    font-size: 2rem;
+}
+
+#accordionExample {
+    width: 60%;
+    margin: auto;
+}
+button {
+    font-size: 58px !important;
+}
+img {
+    width: 350px;
+    
+    height: 350px;
+    object-fit: cover;
+    padding: 0.5rem;
+}
+
+.card {
+   background-color: #f7f4ef;
+   border: 0.5px solid #572C26;
+border-radius: 0;
+}
+
+.card-text {
+    font-size: 14px;
+}
+// .card-deck {
+//     width: 60%;
+//     margin: auto;
+// }
+
+// h1{
+//     font-size: 58px;
+// }
+.card-body{
+    padding: 1rem;
+}
+.card-img-top {
+    width: 100%;
+    height: auto;
+    max-height: 285px;
+    min-height: 250px;
+
+}
+
+a{
+    color: #572C26;
+    font-size: 14px;
+}
+.triple-deck{
+width: 77%;
+margin: auto;}
+
+@media (max-width: 768px ) {
+.card-deck {
+    -ms-flex-flow: row wrap;
+    flex-flow: row wrap;
+    flex-direction: column;
+
+}
+.card-deck .card {
+    margin-bottom: 15px;
+}
+
+.simple-deck{
+    width: 77%;
+    margin: auto;
+}
+
+}

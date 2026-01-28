@@ -1,0 +1,73 @@
+.navCustom{
+    height: 90px;
+    position: fixed;
+    width: 100%;
+    border-bottom: 0.5px solid #572C26;
+    background-color: #F7F4EF !important;
+    z-index: 10;
+}
+
+.nav-link {
+    font-weight: 900;
+}
+
+.nav-link  {
+    color: #572C2666 !important;
+
+}
+
+ .nav-link.active {
+    color: #572C26 !important;
+}
+
+#logo {
+    font-size: 52px;
+    position: absolute;
+}
+
+.rightTogl{
+    right: 20px;
+    position: fixed;
+}
+
+.marginmenumov{
+    margin-top: 81px;
+    background-color: #F7F4EF;
+    width: 200px;
+
+}
+
+ul{
+    background-color: #f7f4ef;
+    right: -18px;
+    width: 60%;
+    position: relative;
+    margin-left: auto !important;
+    margin-right: unset !important;
+    top: 81px;
+    box-shadow: -1px 1px 5px;
+    li {
+        a {
+            padding-left: 1rem;
+        }
+    }
+}
+
+// Medium devices (tablets, 768px and up)
+@media (min-width: 1200px) {
+    ul{
+        background-color: inherit;
+        right: inherit;
+        width: inherit;
+        position: inherit;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        top: inherit;
+        box-shadow: inherit;
+        li {
+            a {
+                padding-left: 0.5rem;
+            }
+        }
+    }
+}

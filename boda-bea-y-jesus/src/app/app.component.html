@@ -1,0 +1,42 @@
+<nav class="navbar navbar-expand-xl navbar-light bg-light navCustom" *ngIf=passOK>
+  <a class="navbar-brand text-center miama" id="logo" routerLink="/home">Beatriz & Jesús</a>
+  <button class="navbar-toggler rightTogl" type="button" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+    <ul class="navbar-nav mr-auto  mt-xl-0 mx-auto">
+      <li class="nav-item">
+        <a class="nav-link miama " routerLink="/home" routerLinkActive="active" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" >Bienvenidos</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link miama" routerLink="/asiste" routerLinkActive="active" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" >Asistencia boda</a>
+      </li>
+      <!-- <li class="nav-item">
+        <a class="nav-link miama" routerLink="/servicios" routerLinkActive="active">Servicios recomendados</a>
+      </li> -->
+      <li class="nav-item">
+        <a class="nav-link miama" routerLink="/recomendaciones" routerLinkActive="active" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" >Recomendaciones</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link miama" routerLink="/lista" routerLinkActive="active" data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" >Lista de bodas</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link miama" routerLink="/preboda" routerLinkActive="active"  data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" >Preboda</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link miama" routerLink="/contacto" routerLinkActive="active"  data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" >Contacto</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link miama" routerLink="/video" routerLinkActive="active"  data-toggle="collapse" data-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" >Video</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<router-outlet *ngIf=passOK></router-outlet>
+<form *ngIf=!passOK [formGroup]="passForm">
+
+  <input id="pass" type="text" formControlName="pass">
+
+</form><button *ngIf=!passOK (click)="gopass()">Entrar</button>

@@ -1,0 +1,66 @@
+// .custom-container {
+//     overflow: hidden;
+//     height: 90%;
+//     position: relative;
+//     padding-top: 8%;
+// }
+
+// img{
+//     width: 200px;
+//     border-radius: 50%;
+//     height: 200px;
+//     object-fit: cover;
+// }
+
+a {
+    color: #572C26;
+
+}
+
+img {
+    width: 100%;
+}
+
+.image-blurred-edge {
+    background-image: url("./../../assets/foto-contacto5.jpg");
+    background-position: center;
+
+    // background-position-y: -600px;
+    // background-position-x: -250px;
+
+    width: 100%;
+    height: 400px;
+    /* you need to match the shadow color to your background or image border for the desired effect*/
+    box-shadow: 0 0 8px 8px #f7f4ef inset;
+}
+
+// h1{
+//     font-size: 58px;
+// }
+@media (min-width: 768px) {
+
+
+.image-blurred-edge {
+    height: 100%;
+
+}
+}
+
+
+
+.cont
+{
+    position: relative;
+}
+.cont:before
+{
+    display:block;
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    -moz-box-shadow:inset 0px 0px 8px 8px #f7f4ef;
+    -webkit-box-shadow:inset 0px 0px 8px 8px #f7f4ef;
+    box-shadow:inset 0px 0px 8px 8px #f7f4ef;
+
+}

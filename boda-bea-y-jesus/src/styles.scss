@@ -1,0 +1,129 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+    background-color: rgb(247, 244, 239);
+}
+
+@font-face {
+    font-family: miato;
+    src: url(assets/miama/Miama.otf) format("opentype");
+}
+
+@font-face {
+    font-family: LibreBaskerville;
+    src: url(assets/Libre_Baskerville/LibreBaskerville-Regular.ttf) format("opentype");
+}
+
+* {
+
+    color: #572C26;
+    font-family: 'system-ui';
+    font-weight: 300;
+    font-style: normal;
+    font-size: 18px;
+}
+
+.miama {
+    font-family: 'miato', 'arial', sans-serif;
+    font-size: 36px;
+}
+
+li {
+    display: unset;
+}
+
+.crema {
+    color: rgb(247, 244, 239);
+}
+
+.brown {
+    color: rgb(168, 113, 93)
+}
+
+.btn-outline-success {
+    color: rgb(168, 113, 93);
+    background-color: transparent;
+    background-image: none;
+    border-color: rgb(168, 113, 93);
+
+}
+
+.btn-outline-success:hover {
+    color: #fff;
+    background-color: rgb(168, 113, 93);
+    border-color: rgb(168, 113, 93);
+}
+
+.floresright {
+    position: fixed;
+    height: 25%;
+    top: 0;
+    right: 0;
+}
+
+.floresleft {
+    position: fixed;
+    height: 30%;
+    bottom: 0;
+    left: 0;
+}
+
+
+// Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {
+    .floresright {
+        height: 60%;
+    }
+
+
+    .floresleft {
+        height: 60%;
+    }
+}
+
+
+
+.floresbot {
+    position: fixed;
+    width: 30%;
+    bottom: 0;
+    right: -6%;
+}
+
+
+
+.navbar-expand-lg .navbar-nav .nav-link {
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+a {
+    color: #572C26 !important;
+    cursor: pointer;
+}
+
+.custom-container {
+
+    overflow: hidden;
+    /* height: 90%; */
+    width: 100%;
+    padding-top: 90px;
+    position: relative;
+}
+
+.titleSize {
+
+    font-size: 2.5rem;
+}
+
+h5{
+    font-size: 1.2rem;
+}
+@media (min-width: 768px) {
+
+    .titleSize {
+
+        font-size: 3.5rem;
+        background-color:transparent;
+
+    }
+}
